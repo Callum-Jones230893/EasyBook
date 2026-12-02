@@ -49,13 +49,20 @@ export const SignupForm = () => {
 
   return (
     <div className="flex flex-col">
-      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8"
+      >
         <label htmlFor="username">Enter your name</label>
         <input {...register("name")} placeholder="Name..." />
         {errors.name && <ErrorMessage error={errors.name.message!} />}
 
         <label htmlFor="email">Enter your email</label>
-        <input {...register("email")} placeholder="Email..." />
+        <input
+          {...register("email")}
+          placeholder="Email..."
+          className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+        />
         {errors.email && <ErrorMessage error={errors.email.message!} />}
 
         <label htmlFor="password">Enter a password</label>
@@ -63,6 +70,7 @@ export const SignupForm = () => {
           {...register("password")}
           type="password"
           placeholder="Password..."
+          className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
         />
         {errors.password && <ErrorMessage error={errors.password.message!} />}
 

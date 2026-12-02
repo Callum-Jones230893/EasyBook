@@ -1,0 +1,18 @@
+"use server"
+
+import { createClient } from "@/lib/supabase/serverClient"
+import { loginSchema } from "./schemas"
+import z from "zod"
+
+export const Login = async (userdata: z.infer<typeof loginSchema>) => {
+  const supabase = await createClient()
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: userdata.email,
+    password: userdata.password,
+  })
+
+  if (error) throw error
+
+  return { success: true }
+}

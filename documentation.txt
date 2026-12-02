@@ -1,0 +1,54 @@
+Initial choices
+
+Table structure :
+
+Supabase_Auth - Authenticated users automatically generated into the table when somebody signs up.
+
+Public_Profile - Set so that when an account is made, a public profile is also made
+                 Contains columns for their information, name, address, email, phone number, company and role/permissions
+
+Customers - Main contact for the customer, has their business information, as well as in future, a link to a table of job reports that have been done for them, and recurring jobs.
+
+Job_Sites - Some customers will have mutliple sites, and usually each site will have different contact information while still being managed by the customer. This table is where we can differentuate them.
+
+Jobs - Job requests, contains more detailed information about the service they are asking / getting than just the basic summary on the calendar
+
+Staff - Similar to customers, however it will have their certifications and times available for ease of reference
+
+
+n8n vs Next + supabase :
+
+
+AI integration (chatgpt etc) vs Keyword prompting vs clicking a prompt :
+  The options were to integrate a LLM API with a requested key, 
+  specify keywords and similar suited words, as well as create fall backs for spelling mistakes, and code responses based on those, 
+  or have the chatbot prompt you with "instructions" and you fill out information where needed as input.
+
+  I opted for the last option due to time constraints, and while it is a simpler system, it flows, and feels no different to the other ones, with much less complex coding
+
+Calendar libraries :
+
+
+Potential edge cases :
+
+  - Double booking, more jobs at the same time than staff available
+  - When adding travel time via google routes API (not in scope), need to take into account travel from different starting points, if no designated office building
+
+
+Future features :
+
+  - Automatic scheduling of staff, based on qualifications and certifications i.e if someone is available and has done the induction, or has a working at heights permit, they will be primarily scheduled
+  - Add google route API, when a customer adds a site, first time the site is verified, determine distance and time needed to travel from pinned set location (office), and add that time as a buffer to job durations
+  - Allow admin to adjust initial placeholder price and time estimate, the placeholder is a "minimum" fee and duration, and as each job is somewhat unique, other than the description, it needs someone to quote it and make an educated decision on how long the job will take.
+  - Link staff table to job site table, for memory of inductions and needed site priviledges to minimize down time.
+
+
+Coding choices
+
+  - I have chosen to not use a source directory this time, as I always have done before
+  - Tanstack would be nice to gain more knowledge of it, but due to time constraints and the nature of the app, it isn't neccessary
+  
+
+  Next.js, Typescript, Supabase, 
+
+  The goal is to keep it as simple as needed, while still doing the intended job and creating a solution.

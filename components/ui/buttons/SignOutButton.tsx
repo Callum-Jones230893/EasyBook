@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation"
 import { Logout } from "@/actions/logout-action"
 
-export const LogoutButton = () => {
+export const SignOutButton = () => {
   const router = useRouter()
 
   const handleLogout = async () => {
@@ -18,5 +18,7 @@ export const LogoutButton = () => {
     }
   }
 
-  return <button onClick={handleLogout}>Logout</button>
+  return (
+    <button onClick={handleLogout}>Logout</button>
+  )
 }

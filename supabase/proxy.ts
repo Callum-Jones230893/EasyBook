@@ -39,13 +39,12 @@ export async function UpdateSession(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   const protectedRoutes: RegExp[] = [
-    /^\/createPost\/?$/,
-    /^\/[^\/]+\/editPost\/?$/,
-    /^\/createTournament\/?$/,
+    /^\/customer\/?$/,
+    /^\/[^\/]+\/admin\/?$/,
   ]
 
   if (!user && protectedRoutes.some((route) => route.test(request.nextUrl.pathname))) {
-    return NextResponse.redirect(new URL(`/auth/signup`, request.url))
+    return NextResponse.redirect(new URL(`/`, request.url))
   }
 
   await supabase.auth.getUser()

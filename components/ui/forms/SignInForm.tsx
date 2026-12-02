@@ -9,14 +9,15 @@ import { Login } from "@/actions/login-action"
 import { ErrorMessage } from "../ErrorMessage"
 
 import type { z } from "zod"
+import { Confirm } from "../buttons/Confirm"
 
 type LoginData = z.infer<typeof loginSchema>
 
-export const LoginForm = () => {
+export const SignInForm = () => {
   const router = useRouter()
 
-  const [serverError, setServerError] = useState("")
-  const [isPending, setIsPending] = useState(false)
+  const [serverError, setServerError] = useState<string>("")
+  const [isPending, setIsPending] = useState<boolean>(false)
 
   const {
     register,
@@ -48,19 +49,12 @@ export const LoginForm = () => {
 
   return (
     <div>
-      <form onSubmit={handleSubmit(onSubmit)} className="post-form">
-        <label htmlFor="email">
-          Enter your email
-        </label>
-        <input
-          {...register("email")}
-          placeholder="Email..."
-        />
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8">
+        <label htmlFor="email">Enter your email</label>
+        <input {...register("email")} placeholder="Email..." />
         {errors.email && <ErrorMessage error={errors.email.message!} />}
 
-        <label htmlFor="password">
-          Enter a password
-        </label>
+        <label htmlFor="password">Enter a password</label>
         <input
           {...register("password")}
           type="password"
@@ -68,13 +62,7 @@ export const LoginForm = () => {
         />
         {errors.password && <ErrorMessage error={errors.password.message!} />}
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="flex justify-center"
-        >
-          {/* insert image or icon */}
-        </button>
+        <Confirm form="login" disabled={isPending} />
         {serverError && <ErrorMessage error={serverError} />}
       </form>
     </div>

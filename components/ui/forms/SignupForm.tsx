@@ -48,28 +48,16 @@ export const SignupForm = () => {
 
   return (
     <div className="flex flex-col">
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <label htmlFor="username">
-          Enter your name
-        </label>
-        <input
-          {...register("username")}
-          placeholder="Name..."
-        />
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8">
+        <label htmlFor="username">Enter your name</label>
+        <input {...register("username")} placeholder="Name..." />
         {errors.name && <ErrorMessage error={errors.name.message!} />}
 
-        <label htmlFor="email">
-          Enter your email
-        </label>
-        <input
-          {...register("email")}
-          placeholder="Email..."
-        />
+        <label htmlFor="email">Enter your email</label>
+        <input {...register("email")} placeholder="Email..." />
         {errors.email && <ErrorMessage error={errors.email.message!} />}
 
-        <label htmlFor="password">
-          Enter a password
-        </label>
+        <label htmlFor="password">Enter a password</label>
         <input
           {...register("password")}
           type="password"
@@ -77,13 +65,7 @@ export const SignupForm = () => {
         />
         {errors.password && <ErrorMessage error={errors.password.message!} />}
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="flex justify-center"
-        >
-          {/* add image or icon */}
-        </button>
+        <Confirm form="login" disabled={isPending} />
         {serverError && <ErrorMessage error={serverError} />}
       </form>
     </div>

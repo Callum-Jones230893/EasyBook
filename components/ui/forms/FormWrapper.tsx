@@ -1,7 +1,16 @@
-export const FormWrapper = () => {
-  return (
-    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8">
+"use client"
 
+import { useState } from "react"
+import { SignInForm } from "./SignInForm"
+import { SignupForm } from "./SignupForm"
+
+export const FormWrapper = () => {
+  const [signup, setSignup] = useState<boolean>(false)
+
+  return (
+    <div>
+      {!signup && <SignInForm />}
+      {signup && <SignupForm />}
     </div>
   )
 }

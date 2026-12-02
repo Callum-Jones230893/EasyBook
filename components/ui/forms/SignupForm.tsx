@@ -9,6 +9,7 @@ import { Signup } from "@/actions/signup-action"
 import { ErrorMessage } from "../ErrorMessage"
 
 import type { z } from "zod"
+import { Confirm } from "../buttons/Confirm"
 
 type SignupData = z.infer<typeof signUpSchema>
 
@@ -50,7 +51,7 @@ export const SignupForm = () => {
     <div className="flex flex-col">
       <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8">
         <label htmlFor="username">Enter your name</label>
-        <input {...register("username")} placeholder="Name..." />
+        <input {...register("name")} placeholder="Name..." />
         {errors.name && <ErrorMessage error={errors.name.message!} />}
 
         <label htmlFor="email">Enter your email</label>
@@ -65,7 +66,7 @@ export const SignupForm = () => {
         />
         {errors.password && <ErrorMessage error={errors.password.message!} />}
 
-        <Confirm form="login" disabled={isPending} />
+        <Confirm form="login" isPending={isPending} />
         {serverError && <ErrorMessage error={serverError} />}
       </form>
     </div>

@@ -62,7 +62,7 @@ export const SignInForm = () => {
         />
         {errors.password && <ErrorMessage error={errors.password.message!} />}
 
-        <Confirm form="login" disabled={isPending} />
+        <Confirm form="login" isPending={isPending} />
         {serverError && <ErrorMessage error={serverError} />}
       </form>
     </div>

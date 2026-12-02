@@ -7,17 +7,17 @@ export default async function Portal() {
 
   const { data, error } = await supabase.auth.getClaims()
 
-  if (error || data?.claims) {
+  if (error || !data?.claims) {
     redirect("/")
   }
 
-  const {
-    data: { role },
-  } = await getRole(supabase)
+  const { data: { profile }, } = await getRole(supabase)
 
-  role === "admin"
-    ? redirect("/admin")
-    : role === "customer"
-      ? redirect("/customer")
-      : redirect("/")
+  if (profile?.role === "admin") {
+    redirect("/admin")
+  } else if (profile?.role === "customer") {
+    redirect("/customer")
+  } else {
+    redirect("/")
+  }
 }

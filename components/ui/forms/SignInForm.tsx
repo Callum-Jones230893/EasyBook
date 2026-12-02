@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Dispatch, SetStateAction, useState } from "react"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -13,7 +13,12 @@ import { Confirm } from "../buttons/Confirm"
 
 type LoginData = z.infer<typeof loginSchema>
 
-export const SignInForm = () => {
+type LoginFormType = {
+  signup: boolean
+  setSignup: Dispatch<SetStateAction<boolean>>
+}
+
+export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
   const router = useRouter()
 
   const [serverError, setServerError] = useState<string>("")
@@ -48,8 +53,8 @@ export const SignInForm = () => {
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8">
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-[430px]">
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4 min-h-[264px]">
         <div className="space-y-2">
           <label htmlFor="email" className="text-sm font-medium leading-none">
             Enter your email
@@ -57,7 +62,7 @@ export const SignInForm = () => {
           <input
             {...register("email")}
             placeholder="Email..."
-            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
           />
           {errors.email && <ErrorMessage error={errors.email.message!} />}
         </div>
@@ -69,7 +74,7 @@ export const SignInForm = () => {
             Enter a password
           </label>
           <input
-            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
             {...register("password")}
             type="password"
             placeholder="Password..."
@@ -79,6 +84,10 @@ export const SignInForm = () => {
         <Confirm form="login" isPending={isPending} />
         {serverError && <ErrorMessage error={serverError} />}
       </form>
+      <div className="flex flex-col items-center space-y-2 my-2">
+        <span>or</span>
+        <span onClick={() => setSignup(true)}>Signup</span>
+      </div>
     </div>
   )
 }

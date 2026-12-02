@@ -52,3 +52,23 @@ Coding choices
   Next.js, Typescript, Supabase, 
 
   The goal is to keep it as simple as needed, while still doing the intended job and creating a solution.
+
+  In regards to GitHub, creating proper branches is the goal as when I work alone, I often neglect that part, which is not proper procedure, so trying to keep conscious of that, and aiming to do it properly is also a small goal.
+
+
+Process
+
+  I first created my tables, as well as adding some tables for future functionality outside of scope.
+
+  in order to save time, was to reuse some code that I understand from our prior assignment, and rewrite it, with using it as reference.
+  Reusing some of the Supabase files, such as the proxy, and the setup for the actions for example, login and signup. While I needed to refactor them abit, helps a lot to cut down time spent doing things that I have some experience with.
+
+  In order to help plan ahead, I also went and created some folder structure and initial files, for what I plan on needing. Some may be redundent in the end and I may remove them, but doing this helps me with where to go next, incase i get blocked, while trying to be mindful
+  of keeping a clean and easy to follow folder structure, by seperating components into subfolders for each main part.
+
+  Initially I am writing inline tailwind, but as I see what I am reusing, I will move them into my global css file, with clean and easy to understand names.
+
+  The dashboard is seperated into two different routes, one for customers, one for admin. They will be protected so that a user cannot bypass it by just typing the url.
+  In future there will be a staff dashboard too, which will act similarly to admin but with less to see, since the non administrative staff don't need to see all of the information of the customers or invoices.
+
+  I then went and made the Hero and the intiial forms for the landing page, so I can visualize it, and also so I can then test the login action and signup action. 

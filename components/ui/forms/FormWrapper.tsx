@@ -8,9 +8,9 @@ export const FormWrapper = () => {
   const [signup, setSignup] = useState<boolean>(false)
 
   return (
-    <>
-      {!signup && <SignInForm />}
-      {signup && <SignupForm />}
-    </>
+    <div>
+      {!signup && <SignInForm signup={signup} setSignup={setSignup} />}
+      {signup && <SignupForm signup={signup} setSignup={setSignup} />}
+    </div>
   )
 }

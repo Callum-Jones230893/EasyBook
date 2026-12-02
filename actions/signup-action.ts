@@ -18,7 +18,7 @@ export const Signup = async (userdata: z.infer<typeof signUpSchema>) => {
   if (error) throw error
 
   if (user && user.email) {
-    const { error: profileError } = await supabase.from("profile").insert({
+    const { error: profileError } = await supabase.from("profiles").insert({
       id: user.id,
       email: user.email,
       name: userdata.name,

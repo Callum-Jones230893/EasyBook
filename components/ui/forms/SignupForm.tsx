@@ -49,44 +49,57 @@ export const SignupForm = ({ signup, setSignup }: SignupFormType) => {
       }
     } finally {
       setIsPending(false)
+      setSignup(false)
     }
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-[430px]">
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4 min-h-[264px]">
-        <label htmlFor="username" className="text-sm font-medium leading-none">
-          Enter your name
-        </label>
-        <input
-          {...register("name")}
-          placeholder="Name..."
-          className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-        />
-        {errors.name && <ErrorMessage error={errors.name.message!} />}
-
-        <label htmlFor="email" className="text-sm font-medium leading-none">
-          Enter your email
-        </label>
-        <input
-          {...register("email")}
-          placeholder="Email..."
-          className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-        />
-        {errors.email && <ErrorMessage error={errors.email.message!} />}
-
-        <label htmlFor="password" className="text-sm font-medium leading-none">
-          Enter a password
-        </label>
-        <input
-          {...register("password")}
-          type="password"
-          placeholder="Password..."
-          className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-        />
-        {errors.password && <ErrorMessage error={errors.password.message!} />}
-
-        <Confirm form="login" isPending={isPending} />
+    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.5">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col justify-evenly  mt-6 space-y-4 min-h-66"
+      >
+        <div className="space-y-2">
+          <label
+            htmlFor="username"
+            className="text-sm font-medium leading-none"
+          >
+            Enter your full name
+          </label>
+          <input
+            {...register("full_name")}
+            placeholder="Name..."
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+          />
+          {errors.full_name && <ErrorMessage error={errors.full_name.message!} />}
+        </div>
+        <div className="space-y-2">
+          <label htmlFor="email" className="text-sm font-medium leading-none">
+            Enter your email
+          </label>
+          <input
+            {...register("email")}
+            placeholder="Email..."
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+          />
+          {errors.email && <ErrorMessage error={errors.email.message!} />}
+        </div>
+        <div>
+          <label
+            htmlFor="password"
+            className="text-sm font-medium leading-none"
+          >
+            Enter a password
+          </label>
+          <input
+            {...register("password")}
+            type="password"
+            placeholder="Password..."
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+          />
+          {errors.password && <ErrorMessage error={errors.password.message!} />}
+        </div>
+        <Confirm form="sign up" isPending={isPending} />
         {serverError && <ErrorMessage error={serverError} />}
       </form>
       <div className="flex flex-col items-center space-y-2 my-2">

@@ -49,44 +49,52 @@ export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
       }
     } finally {
       setIsPending(false)
+      router.push("/customer")
     }
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-[430px]">
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4 min-h-[264px]">
-        <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-medium leading-none">
-            Enter your email
-          </label>
-          <input
-            {...register("email")}
-            placeholder="Email..."
-            className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-          />
-          {errors.email && <ErrorMessage error={errors.email.message!} />}
-        </div>
-        <div className="space-y-2">
-          <label
-            htmlFor="password"
-            className="text-sm font-medium leading-none"
-          >
-            Enter a password
-          </label>
-          <input
-            className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-            {...register("password")}
-            type="password"
-            placeholder="Password..."
-          />
-          {errors.password && <ErrorMessage error={errors.password.message!} />}
+    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.5">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col justify-between mt-6 space-y-4 min-h-66"
+      >
+        <div className="flex flex-col gap-4">
+          <div className="space-y-2">
+            <label htmlFor="email" className="text-sm font-medium leading-none">
+              Enter your email
+            </label>
+            <input
+              {...register("email")}
+              placeholder="Email..."
+              className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+            />
+            {errors.email && <ErrorMessage error={errors.email.message!} />}
+          </div>
+          <div className="space-y-2">
+            <label
+              htmlFor="password"
+              className="text-sm font-medium leading-none"
+            >
+              Enter a password
+            </label>
+            <input
+              className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+              {...register("password")}
+              type="password"
+              placeholder="Password..."
+            />
+            {errors.password && (
+              <ErrorMessage error={errors.password.message!} />
+            )}
+          </div>
         </div>
         <Confirm form="login" isPending={isPending} />
         {serverError && <ErrorMessage error={serverError} />}
       </form>
       <div className="flex flex-col items-center space-y-2 my-2">
         <span>or</span>
-        <span onClick={() => setSignup(true)}>Signup</span>
+        <span onClick={() => setSignup(true)}>Sign up</span>
       </div>
     </div>
   )

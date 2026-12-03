@@ -18,7 +18,7 @@ type LoginFormType = {
   setSignup: Dispatch<SetStateAction<boolean>>
 }
 
-export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
+export const SignInForm = ({ setSignup }: LoginFormType) => {
   const router = useRouter()
 
   const [serverError, setServerError] = useState<string>("")

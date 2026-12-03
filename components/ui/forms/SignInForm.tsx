@@ -49,7 +49,10 @@ export const SignInForm = () => {
 
   return (
     <div>
-      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8"
+      >
         <label htmlFor="email">Enter your email</label>
         <input {...register("email")} placeholder="Email..." />
         {errors.email && <ErrorMessage error={errors.email.message!} />}

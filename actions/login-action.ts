@@ -1,6 +1,6 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/serverClient"
+import { createClient } from "@/supabase/serverClient"
 import { loginSchema } from "./schemas"
 import z from "zod"
 

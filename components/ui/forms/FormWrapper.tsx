@@ -9,8 +9,8 @@ export const FormWrapper = () => {
 
   return (
     <div>
-      {!signup && <SignInForm />}
-      {signup && <SignupForm />}
+      {!signup && <SignInForm signup={signup} setSignup={setSignup} />}
+      {signup && <SignupForm signup={signup} setSignup={setSignup} />}
     </div>
   )
 }

@@ -71,4 +71,26 @@ Process
   The dashboard is seperated into two different routes, one for customers, one for admin. They will be protected so that a user cannot bypass it by just typing the url.
   In future there will be a staff dashboard too, which will act similarly to admin but with less to see, since the non administrative staff don't need to see all of the information of the customers or invoices.
 
-  I then went and made the Hero and the intiial forms for the landing page, so I can visualize it, and also so I can then test the login action and signup action. 
+  I then went and made the Hero and the intiial forms for the landing page, so I can visualize it, and also so I can then test the login action and signup action.
+
+  After researching how to make the calendar times and dates working correctly (due to an issue with the initial set up with the calendar, throwing a date.now() error). In order to make it more universal and accessible, I have opted to use a library called "Chrono.node"
+  which parses in plain english into time/date format. Unfortunately it works with English, adapting it to other languages is not in scope.
+
+  To create the chat bot, since i opted for a prompting system rather than integrating AI, I broke the flow down into several steps, each querying the data in the database for the customer
+  If the stage info already exists, and it's not an array, continue to next step, if it is an array, ask which he wants i.e which job site. If it is null, the chat will prompt for an input to insert into the database and save for next time.
+
+  Since it is broken down into stages, I will try to compartmentalize it so that the Chat is a wrapper, passing down information to each stage component, with a single input component sitting at the bottom.
+
+  While doing the chat system, the initial difficulty for me was choosing what stages to break it into, and also how to make sure that at each stage, I am getting correct information, and storing it correctly (in states). Which I ended up saving it as a "draft" state, and 
+  then inserting it afterwards in a single insert. 
+
+  07/12, I still have to work out displaying the historical messages, as it currently is only rendering stage by stage.
+
+  Realized now that I need to prompt to add the mandatory info BEFORE allowing chat bot usage, currently it's just the email and name on sign up, but as it's for businesses, you would require more information on them.
+  Alternative is to prompt more information the first time you use the bot, and give an option to fill it out prior.
+  Adding a history of the chat messages was more confusing than I expected, I had to add a history, saved into states and then display them
+  as the chat progressed, I added UUID for each so that it prevents accidental duplications or errors, and had to refactor it abit to add parameters for the extra steps for each
+  onclick of stage progression and in the chat stage display
+
+  While doing this I have learnt about "Partial<T>", which functionaly works the same as "?" after each type key, where it allows a selection of them without
+  throwing an error for not listing unused ones, and also not returning undefined

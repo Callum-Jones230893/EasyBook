@@ -11,7 +11,7 @@ export default async function Portal() {
     redirect("/")
   }
 
-  const { data: { profile }, } = await getRole(supabase)
+  const { data: profile  } = await getRole(supabase)
 
   if (profile?.role === "admin") {
     redirect("/admin")

@@ -1,5 +1,5 @@
 import { JobInfo, JobType, Message, Stage } from "@/lib/types/types"
-import { JobSiteType } from "@/supabase/queries"
+import { CustomerType, JobSiteType } from "@/supabase/queries"
 import { ChatMessage } from "./ChatMessage"
 
 type ChatStageProps = {
@@ -44,7 +44,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
           )}
         </div>
       ))}
-      
+
       {stage === "select_site" && (
         <div className="flex flex-wrap gap-2">
           {sites.map((site) => (
@@ -83,32 +83,32 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
       )}
 
       {stage === "confirm" && (
-        <div className="space-y-3 rounded-lg border border-zinc-200 bg-zinc-50 p-4">
-          <span className="text-sm font-medium text-zinc-900">
+        <div className="space-y-3 rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-zinc-900">
+          <span className="text-sm font-medium">
             Review your booking
           </span>
           <ul className="space-y-1 text-sm text-zinc-600">
             {jobInfo.companyName && (
               <li>
-                <span className="text-zinc-900">Company:</span>{" "}
+                <span>Company:</span>{" "}
                 {jobInfo.companyName}
               </li>
             )}
             <li>
-              <span className="text-zinc-900">Site:</span>{" "}
+              <span>Site:</span>{" "}
               {selectedSiteName}
             </li>
             <li>
-              <span className="text-zinc-900">Job Type:</span>{" "}
+              <span>Job Type:</span>{" "}
               {selectedJob}
             </li>
             <li>
-              <span className="text-zinc-900">Date:</span>{" "}
+              <span>Date:</span>{" "}
               {jobInfo.parsedDate?.toLocaleString() ?? "No date set"}
             </li>
             {jobInfo.notes && (
               <li>
-                <span className="text-zinc-900">Notes:</span>{" "}
+                <span>Notes:</span>{" "}
                 {jobInfo.notes}
               </li>
             )}

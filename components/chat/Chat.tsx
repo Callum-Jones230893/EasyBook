@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { CustomerType, JobSiteType } from "@/supabase/queries"
 import { ChatInput } from "./ChatInput"
 import { ChatStage } from "./ChatStage"
@@ -28,7 +28,7 @@ export const Chat = ({ customer, site }: ChatPropsType) => {
   const router = useRouter()
 
   const start = () => {
-    if (!customer) return "customer_info"
+    if (!customer || !customer.company_name) return "customer_info"
     if (site.length === 0) return "site_info"
     return "select_site"
   }

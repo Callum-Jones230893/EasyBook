@@ -8,7 +8,7 @@ export default async function Admin() {
 
   if (!user) redirect("/")
 
-  const { data: profile } = await getRole(supabase)
+  const { data: profile } = await getRole(supabase, user.role!)
 
   if (profile?.role !== "admin") {
     redirect("/customer")

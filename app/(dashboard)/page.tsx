@@ -5,13 +5,13 @@ import { redirect } from "next/navigation"
 export default async function Portal() {
   const supabase = await createClient()
 
-  const { data, error } = await supabase.auth.getClaims()
+  const { data: { user }, error } = await supabase.auth.getUser()
 
-  if (error || !data?.claims) {
+  if (error || !user?.id) {
     redirect("/")
   }
 
-  const { data: profile  } = await getRole(supabase)
+  const { data: profile  } = await getRole(supabase, user.role!)
 
   if (profile?.role === "admin") {
     redirect("/admin")

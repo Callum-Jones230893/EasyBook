@@ -4,8 +4,10 @@
   --background: #ffffff;
 }
 
-@theme inline {
-  
+@theme {
+  --color-foreground: linen;
+  --color-muted-foreground: #7A6B5C;
+  --border-primary: 
 }
 
 body {

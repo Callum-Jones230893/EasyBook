@@ -93,4 +93,6 @@ Process
   onclick of stage progression and in the chat stage display
 
   While doing this I have learnt about "Partial<T>", which functionaly works the same as "?" after each type key, where it allows a selection of them without
-  throwing an error for not listing unused ones, and also not returning undefined
+  throwing an error for not listing unused ones, and also not returning undefined, aswell as utilizing Record for object lookup (have used it previously, but not many times)
+
+  Through doing the chat, and trying to autoamte the workflow, I realized how many variables need to be taken into consideration

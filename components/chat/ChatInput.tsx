@@ -27,7 +27,7 @@ export const ChatInput = ({ stage, onSubmitText, onSubmitDate, onProgress }: Cha
 
   if (isButtonStage) {
     return (
-      <div className="py-2 text-center text-xs text-muted-foreground">
+      <div className="py-2 text-center text-xs">
         {stage === "complete" ? "Booking complete" : ""}
       </div>
     )
@@ -49,7 +49,7 @@ export const ChatInput = ({ stage, onSubmitText, onSubmitDate, onProgress }: Cha
 
   const placeholders: Partial<Record<Stage, string>> = {
     customer_info: "Enter your company name...",
-    site_info: "Enter site name or address...",
+    site_info: "Enter site name...",
     date: "e.g., Next Monday at 9am...",
     notes: "Add optional notes...",
   }

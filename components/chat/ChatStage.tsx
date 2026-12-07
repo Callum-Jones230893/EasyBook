@@ -36,7 +36,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
           className={`flex ${msg.from === "user" ? "justify-end" : "justify-start"}`}
         >
           {msg.from === "user" ? (
-            <div className="max-w-[85%] rounded-2xl bg-zinc-900 px-4 py-2.5 text-sm text-white">
+            <div className="max-w-[85%] rounded-2xl bg-[#1C2F46] px-4 py-2.5 text-sm text-white">
               {msg.text}
             </div>
           ) : (
@@ -52,7 +52,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
               key={site.id}
               type="button"
               onClick={() => nextStage({ selectedSiteId: site.id }, "job_type", site.site_name)}
-              className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-zinc-100"
+              className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-[#1C2F46]"
             >
               {site.site_name}
             </button>
@@ -60,7 +60,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
           <button
             type="button"
             onClick={() => nextStage({ selectedSiteId: "" }, "site_info", "Add new site")}
-            className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-zinc-100"
+            className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-[#1C2F46]"
           >
             Add new site
           </button>
@@ -74,7 +74,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
               key={type.key}
               type="button"
               onClick={() => nextStage({ jobType: type.value }, "date", type.key)}
-              className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-zinc-100"
+              className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-[#1C2F46] hover:text-white"
             >
               {type.key}
             </button>
@@ -117,7 +117,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
             type="button"
             disabled={update}
             onClick={onConfirm}
-            className="w-full rounded-md bg-zinc-900 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-50"
+            className="w-full rounded-md bg-zinc-900 py-2 text-sm font-medium text-white transition hover:bg-[#1C2F46] disabled:opacity-50"
           >
             {update ? "Creating booking..." : "Confirm Booking"}
           </button>

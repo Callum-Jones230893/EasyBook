@@ -51,8 +51,14 @@ export type JobSiteType = QueryData<ReturnType<typeof getJobSite>>
 export const getJobSite = async (supabase: ReturnType<typeof createClient>, customerId: string) => {
   return await supabase
     .from("job_sites")
-    .select(
-      "id, site_name, address, site_contact_name, site_contact_phone, access_notes, coolroom_specs"
-    )
+    .select(`
+       id,
+       site_name,
+       address, 
+       site_contact_name, 
+       site_contact_phone, 
+       access_notes, 
+       coolroom_specs
+    `)
     .eq("customer_id", customerId)
 }

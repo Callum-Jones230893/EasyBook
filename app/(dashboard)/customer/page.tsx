@@ -1,7 +1,10 @@
-export default async function Customer() {
+import { Suspense } from "react"
+import { CustomerDashboard } from "@/components/views/CustomerDashboard"
+
+export default function AdminPage() {
   return (
-    <div>
-      
-    </div>
+    <Suspense fallback={<div>Loading...</div>}>
+      <CustomerDashboard />
+    </Suspense>
   )
 }

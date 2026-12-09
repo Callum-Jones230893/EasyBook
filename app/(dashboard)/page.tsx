@@ -1,23 +1,10 @@
-import { getRole } from "@/supabase/queries"
-import { createClient } from "@/supabase/serverClient"
-import { redirect } from "next/navigation"
+import { DashboardRedirect } from "@/components/DashboardRedirect"
+import { Suspense } from "react"
 
-export default async function Portal() {
-  const supabase = await createClient()
-
-  const { data, error } = await supabase.auth.getClaims()
-
-  if (error || !data?.claims) {
-    redirect("/")
-  }
-
-  const { data: { profile }, } = await getRole(supabase)
-
-  if (profile?.role === "admin") {
-    redirect("/admin")
-  } else if (profile?.role === "customer") {
-    redirect("/customer")
-  } else {
-    redirect("/")
-  }
+export default async function Dashboard() {
+  return (
+    <Suspense fallback={<p>Redirecting...</p>}>
+      <DashboardRedirect />
+    </Suspense>
+  )
 }

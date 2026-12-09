@@ -1,3 +1,5 @@
+import { Logout } from "@/actions/logout-action"
+
 export const Header = () => {
   return (
     <div>
@@ -9,6 +11,7 @@ export const Header = () => {
           <p className="text-[#1C2F46] text-2xl">Book</p>
         </div>
       </h1>
+      <button onClick={Logout}>Signout</button>
     </div>
   )
 }

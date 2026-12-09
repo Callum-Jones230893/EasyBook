@@ -1,5 +1,3 @@
-
-
 import { getRole } from "@/supabase/queries"
 import { createClient } from "@/supabase/serverClient"
 import { redirect } from "next/navigation"

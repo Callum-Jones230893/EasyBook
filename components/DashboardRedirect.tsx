@@ -2,22 +2,22 @@ import { getRole } from "@/supabase/queries"
 import { createClient } from "@/supabase/serverClient"
 import { redirect } from "next/navigation"
 
-export const DashboardRedirect = async () => {
+export default async function Portal() {
   const supabase = await createClient()
-  const { data, error } = await supabase.auth.getClaims()
 
-  if (error || !data?.claims) {
+  const { data: { user }, error } = await supabase.auth.getUser()
+
+  if (error || !user?.id) {
     redirect("/")
   }
 
-  const { data: profile } = await getRole(supabase)
+  const { data: profile  } = await getRole(supabase, user.role!)
 
-  if (profile === "admin") {
+  if (profile?.role === "admin") {
     redirect("/admin")
   } else if (profile?.role === "customer") {
     redirect("/customer")
   } else {
     redirect("/")
   }
-  return null
 }

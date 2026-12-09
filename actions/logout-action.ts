@@ -1,6 +1,7 @@
 "use server"
 
-import { createClient } from "@/lib/supabase/serverClient"
+
+import { createClient } from "@/supabase/serverClient"
 import { redirect } from "next/navigation"
 
 export const Logout = async () => {
@@ -10,5 +11,5 @@ export const Logout = async () => {
 
   if (error) throw error
 
-  return { success: true }
+  redirect("/")
 }

@@ -37,10 +37,10 @@ export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
     setServerError("")
 
     try {
-      await Login(values)
+      const profile = await Login(values)
+      const redirect = profile.role === "admin" ? "/admin" : "/customer"
 
-      router.push("/")
-      router.refresh()
+      window.location.href = redirect
     } catch (error) {
       if (error instanceof Error) {
         setServerError(error.message)
@@ -49,7 +49,6 @@ export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
       }
     } finally {
       setIsPending(false)
-      router.push("/customer")
     }
   }
 

@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { loginSchema } from "@/actions/schemas"
 import { Login } from "@/actions/login-action"
 import { ErrorMessage } from "../ErrorMessage"
-
 import type { z } from "zod"
 import { Confirm } from "../buttons/Confirm"
 
@@ -24,11 +23,7 @@ export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
   const [serverError, setServerError] = useState<string>("")
   const [isPending, setIsPending] = useState<boolean>(false)
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LoginData>({
+  const { register, handleSubmit, formState: { errors } } = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
   })
 

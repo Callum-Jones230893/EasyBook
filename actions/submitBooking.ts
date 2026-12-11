@@ -1,14 +1,12 @@
-import { createClient } from "@/supabase/browserClient";
-import { CustomerType } from "@/supabase/queries";
-import { JobInfo } from "../lib/types/types";
+import { createClient } from "@/supabase/browserClient"
+import { CustomerType } from "@/supabase/queries"
+import { JobInfo, JobType } from "../lib/types/types"
+import { JOB_DURATION } from "@/lib/constants/jobs"
 
-export async function submitBooking(
-  jobInfo: JobInfo,
-  existingCustomer: CustomerType | null
-) {
-  const supabase = createClient();
-  let customerId = existingCustomer?.id;
-  let siteId = jobInfo.selectedSiteId;
+export async function submitBooking( jobInfo: JobInfo, existingCustomer: CustomerType | null ) {
+  const supabase = createClient()
+  let customerId = existingCustomer?.id
+  let siteId = jobInfo.selectedSiteId
 
   if (!customerId) {
     const { data: { user } } = await supabase.auth.getUser()
@@ -41,26 +39,27 @@ export async function submitBooking(
         address: jobInfo.newSiteAddress,
       })
       .select("id")
-      .single();
+      .single()
 
-    if (error) throw error;
-    siteId = data.id;
+    if (error) throw error
+    siteId = data.id
   }
 
-  if (!jobInfo.parsedDate) throw new Error("Error finding scheduled date");
+  if (!jobInfo.parsedDate) throw new Error("Error finding scheduled date")
 
+  const duration = JOB_DURATION[jobInfo.jobType as JobType] ?? 60
   const startAt = jobInfo.parsedDate
-  const endAt = new Date(startAt.getTime() + 60 * 60 * 1000)
+  const endAt = new Date(startAt.getTime() + duration * 60_000).toISOString()
 
   const { error } = await supabase.from("jobs").insert({
     customer_id: customerId,
     job_site_id: siteId,
     job_type: jobInfo.jobType,
     start_at: startAt.toISOString(),
-    end_at: endAt.toISOString(),
+    end_at: endAt,
     customer_notes: jobInfo.notes || null,
     customer_preferred_date: startAt.toISOString(),
-  });
+  })
 
-  if (error) throw error;
+  if (error) throw error
 }

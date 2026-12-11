@@ -29,3 +29,18 @@ export type Message = {
   from: "chat" | "user"
   text: string
 }
+
+export type ScheduledJobs = {
+  id: string
+  title: string
+  jobType: string
+  status: string
+  startIso: string
+  endIso: string
+  companyName: string
+  contactName: string
+  phone: string
+  siteName: string
+  address: string
+  notes: string
+}

@@ -1,7 +1,7 @@
+import CustomerDashboard from "@/components/views/CustomerDashboard"
 import { Suspense } from "react"
-import { CustomerDashboard } from "@/components/views/CustomerDashboard"
 
-export default function AdminPage() {
+export default async function Customer() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <CustomerDashboard />

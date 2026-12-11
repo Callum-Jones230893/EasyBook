@@ -1,10 +1,10 @@
-import { DashboardRedirect } from "@/components/DashboardRedirect"
+import Portal from "@/components/Portal"
 import { Suspense } from "react"
 
 export default async function Dashboard() {
   return (
     <Suspense fallback={<p>Redirecting...</p>}>
-      <DashboardRedirect />
+      <Portal />
     </Suspense>
   )
 }

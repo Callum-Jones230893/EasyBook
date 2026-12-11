@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { signUpSchema } from "@/actions/schemas"
 import { Signup } from "@/actions/signup-action"
 import { ErrorMessage } from "../ErrorMessage"
-
 import type { z } from "zod"
 import { Confirm } from "../buttons/Confirm"
 
@@ -18,7 +17,7 @@ type SignupFormType = {
   setSignup: Dispatch<SetStateAction<boolean>>
 }
 
-export const SignupForm = ({ signup, setSignup }: SignupFormType) => {
+export const SignupForm = ({ setSignup }: SignupFormType) => {
   const router = useRouter()
 
   const [serverError, setServerError] = useState("")

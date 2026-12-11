@@ -52,13 +52,40 @@ export const getJobSite = async (supabase: ReturnType<typeof createClient>, cust
   return await supabase
     .from("job_sites")
     .select(`
-       id,
-       site_name,
-       address, 
-       site_contact_name, 
-       site_contact_phone, 
-       access_notes, 
-       coolroom_specs
+      id,
+      site_name,
+      address, 
+      site_contact_name, 
+      site_contact_phone, 
+      access_notes, 
+      coolroom_specs
     `)
     .eq("customer_id", customerId)
+}
+
+export type JobsType = QueryData<ReturnType<typeof getJobs>>
+
+export const getJobs = async (supabase: ReturnType<typeof createClient>) => {
+  return await supabase
+    .from("jobs")
+    .select(`
+      id,
+      job_type,
+      status,
+      start_at,
+      end_at,
+      customer_notes,
+      customers (
+        id,
+        company_name,
+        contact_name,
+        phone
+      ),
+      job_sites (
+        id,
+        site_name,
+        address
+      )
+    `)
+    .order("start_at", { ascending: true })
 }

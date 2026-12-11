@@ -96,3 +96,6 @@ Process
   throwing an error for not listing unused ones, and also not returning undefined, aswell as utilizing Record for object lookup (have used it previously, but not many times)
 
   Through doing the chat, and trying to autoamte the workflow, I realized how many variables need to be taken into consideration
+
+-- Calendar integration, 
+  Had to read documentation to understand how to parse in the data formatted to the correct strucutre for the library.

@@ -13,10 +13,10 @@ type ChatStageProps = {
 }
 
 const JOB_TYPES: { key: string; value: JobType }[] = [
-  { key: "Quote", value: "quote" },
-  { key: "Maintenance", value: "maintenance" },
-  { key: "Cleaning", value: "cleaning" },
-  { key: "Maintenance & Cleaning", value: "both" },
+  { key: "Quote", value: "Quote" },
+  { key: "Maintenance", value: "Maintenance" },
+  { key: "Cleaning", value: "Cleaning" },
+  { key: "Maintenance & Cleaning", value: "Both" },
 ]
 
 export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm, messages }: ChatStageProps) => {
@@ -52,7 +52,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
               key={site.id}
               type="button"
               onClick={() => nextStage({ selectedSiteId: site.id }, "job_type", site.site_name)}
-              className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-[#1C2F46]"
+              className="prompt"
             >
               {site.site_name}
             </button>
@@ -60,7 +60,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
           <button
             type="button"
             onClick={() => nextStage({ selectedSiteId: "" }, "site_info", "Add new site")}
-            className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-[#1C2F46]"
+            className="prompt"
           >
             Add new site
           </button>
@@ -74,7 +74,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
               key={type.key}
               type="button"
               onClick={() => nextStage({ jobType: type.value }, "date", type.key)}
-              className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition hover:bg-[#1C2F46] hover:text-white"
+              className="prompt"
             >
               {type.key}
             </button>
@@ -117,7 +117,7 @@ export const ChatStage = ({ stage, jobInfo, sites, update, nextStage, onConfirm,
             type="button"
             disabled={update}
             onClick={onConfirm}
-            className="w-full rounded-md bg-zinc-900 py-2 text-sm font-medium text-white transition hover:bg-[#1C2F46] disabled:opacity-50"
+            className="w-full prompt shadow-lg"
           >
             {update ? "Creating booking..." : "Confirm Booking"}
           </button>

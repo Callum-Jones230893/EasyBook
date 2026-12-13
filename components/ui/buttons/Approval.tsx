@@ -13,7 +13,7 @@ export const Approval = ({ type, jobId }: ApprovalType) => {
 
   return (
     <button
-      className="flex items-center justify-center w-full px-4 py-2 h-9 rounded border border-[#3689dd] bg-white p-6 shadow-gray-200 shadow-lg max-w-30"
+      className="button"
       onClick={type === "confirm" ? () => handleAction("confirmed") : () => handleAction("cancelled")}
     >
       {type === "confirm" ? <p>Approve</p> : <p>Cancel</p>}

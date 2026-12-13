@@ -1,7 +1,6 @@
 "use client"
 
 import { Dispatch, SetStateAction, useState } from "react"
-import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { loginSchema } from "@/actions/schemas"
@@ -17,9 +16,7 @@ type LoginFormType = {
   setSignup: Dispatch<SetStateAction<boolean>>
 }
 
-export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
-  const router = useRouter()
-
+export const SignInForm = ({ setSignup }: LoginFormType) => {
   const [serverError, setServerError] = useState<string>("")
   const [isPending, setIsPending] = useState<boolean>(false)
 
@@ -83,12 +80,14 @@ export const SignInForm = ({ signup, setSignup }: LoginFormType) => {
             )}
           </div>
         </div>
-        <Confirm form="login" isPending={isPending} />
-        {serverError && <ErrorMessage error={serverError} />}
+        <div className="mx-auto">
+          <Confirm form="login" isPending={isPending} />
+          {serverError && <ErrorMessage error={serverError} />}
+        </div>
       </form>
       <div className="flex flex-col items-center space-y-2 my-2">
         <span>or</span>
-        <span onClick={() => setSignup(true)}>Sign up</span>
+        <span onClick={() => setSignup(true)} className="cursor-pointer text-blue-800 hover:text-blue-600">Sign up</span>
       </div>
     </div>
   )

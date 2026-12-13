@@ -1,4 +1,4 @@
-export type JobType = "quote" | "maintenance" | "cleaning" | "both"
+export type JobType = "Quote" | "Maintenance" | "Cleaning" | "Both"
 
 export type JobInfo = {
   companyName: string

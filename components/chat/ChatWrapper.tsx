@@ -24,7 +24,7 @@ export const ChatWrapper = async () => {
         <h2 className="text-center border-b border-[#d9dfe5] px-5 py-4">
           Assistant
         </h2>
-        <div className="relative overflow-y-hidden min-h-0 flex-1">
+        <div className="relative overflow-y-hidden scrollbar-gutter-auto min-h-0 flex-1">
           <Chat customer={customer} site={site ?? []} />
         </div>
       </div>

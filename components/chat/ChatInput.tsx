@@ -86,7 +86,7 @@ export const ChatInput = ({ stage, onSubmitText, onSubmitDate, onProgress }: Cha
               setInputText("")
               onProgress()
             }}
-            className="rounded-md border border-[#d9dfe5] px-3 py-2 text-sm"
+            className="button"
           >
             Continue
           </button>
@@ -95,7 +95,7 @@ export const ChatInput = ({ stage, onSubmitText, onSubmitDate, onProgress }: Cha
         <button
           type="submit"
           disabled={!inputText.trim() || (stage === "date" && !parsedDate)}
-          className="rounded-md px-4 py-2 text-sm font-medium disabled:opacity-50"
+          className="button"
         >
           Submit
         </button>

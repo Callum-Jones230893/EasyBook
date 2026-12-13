@@ -22,3 +22,11 @@ body {
   max-height: 90vh;
 }
 
+.button {
+  @apply flex items-center justify-center px-4 py-2 h-9 rounded border border-[#3689dd] bg-white p-6 shadow-gray-200 shadow-lg w-30 transition-transform duration-150 ease-in-out hover:scale-105 cursor-pointer 
+}
+
+.prompt {
+  @apply rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition-colors duration-150 ease-in-out hover:bg-[#1C2F46] hover:text-white
+}
+

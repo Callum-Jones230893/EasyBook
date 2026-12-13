@@ -24,7 +24,7 @@ export const JobCard = ({ job }: JobCardProps) => {
   const STATUS: Record<string, string> = {
     pending_approval: "Pending Approval",
     confirmed: "Confirmed",
-    rejected: "Rejected",
+    cancelled: "Cancelled",
     completed: "Completed",
   }
 
@@ -33,16 +33,18 @@ export const JobCard = ({ job }: JobCardProps) => {
       <div className="flex flex-col flex-wrap items-start justify-between gap-3">
         <p
           className={`
-            ${job.job_type === "maintenance" && "bg-blue-600"} 
-            ${job.job_type === "quote" && "bg-amber-500"}
-            ${job.job_type === "cleaning" && "bg-emerald-600"}
-            ${job.job_type === "both" && "bg-purple-600"} 
+            ${job.job_type === "Maintenance" && "bg-blue-600"} 
+            ${job.job_type === "Quote" && "bg-amber-500"}
+            ${job.job_type === "Cleaning" && "bg-emerald-600"}
+            ${job.job_type === "Both" && "bg-purple-600"} 
             rounded w-full p-1 text-white
           `}
         >
           {job.job_type}
         </p>
-        <p>{STATUS[job.status] ?? job.status}</p>
+        <p className={`${job.status === "confirmed" ? "bg-green-400/30" : job.status === "cancelled" ? "bg-red-500/30" : "bg-transparent"} rounded w-fit p-1`}>
+          {STATUS[job.status] ?? job.status}
+        </p>
         <p>{`${formatDate(job.start_at)} ${formatTime(job.start_at)} - ${formatDate(job.end_at)} ${formatTime(job.end_at)}`}</p>
       </div>
       <div className="flex flex-col mt-3 text-sm">

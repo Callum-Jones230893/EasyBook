@@ -12,13 +12,17 @@ export const SignOutButton = () => {
 
       router.replace("/")
       router.refresh()
-      
     } catch (error) {
       console.error("Failed to logout:", error)
     }
   }
 
   return (
-    <button onClick={handleLogout}>Logout</button>
+    <button
+      className="button"
+      onClick={handleLogout}
+    >
+      Logout
+    </button>
   )
 }

@@ -98,12 +98,14 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
           />
           {errors.password && <ErrorMessage error={errors.password.message!} />}
         </div>
-        <Confirm form="sign up" isPending={isPending} />
-        {serverError && <ErrorMessage error={serverError} />}
+        <div className="mx-auto">
+          <Confirm form="sign up" isPending={isPending} />
+          {serverError && <ErrorMessage error={serverError} />}
+        </div>
       </form>
       <div className="flex flex-col items-center space-y-2 my-2">
         <span>or</span>
-        <span onClick={() => setSignup(false)}>Sign in</span>
+        <span onClick={() => setSignup(false)} className="cursor-pointer text-blue-800 hover:text-blue-600">Sign in</span>
       </div>
     </div>
   )

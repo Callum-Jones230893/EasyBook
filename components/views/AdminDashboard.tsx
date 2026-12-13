@@ -3,8 +3,11 @@ import { createClient } from "@/supabase/serverClient"
 import { redirect } from "next/navigation"
 import { Calendar } from "../calendar/Calendar"
 import { ScheduledJobs } from "@/lib/types/types"
+import { JobDisplayWrapper } from "../jobs/JobDisplayWrapper"
+import { connection } from "next/server"
 
 export const AdminDashboard = async () => {
+  await connection()
   const supabase = await createClient()
   
   const { data: { user } } = await supabase.auth.getUser()
@@ -35,8 +38,9 @@ export const AdminDashboard = async () => {
   }))
 
   return (
-    <div>
+    <div className="grid min-h-screen lg:grid-cols-2 place-items-center items-start my-10">
       <Calendar scheduled={scheduled} />
+      <JobDisplayWrapper jobs={jobs ?? []} />
     </div>
   )
 }

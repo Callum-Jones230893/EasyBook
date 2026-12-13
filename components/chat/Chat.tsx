@@ -5,7 +5,7 @@ import { CustomerType, JobSiteType } from "@/supabase/queries"
 import { ChatInput } from "./ChatInput"
 import { ChatStage } from "./ChatStage"
 import { JobInfo, Message, Stage } from "@/lib/types/types"
-import { submitBooking } from "@/actions/submitBooking"
+import { submitBooking } from "@/actions/submit-booking-action"
 import { useRouter } from "next/navigation"
 
 export type ChatPropsType = {

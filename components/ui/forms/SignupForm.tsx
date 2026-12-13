@@ -68,7 +68,7 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
           <input
             {...register("full_name")}
             placeholder="Name..."
-            className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm md:text-sm"
           />
           {errors.full_name && <ErrorMessage error={errors.full_name.message!} />}
         </div>
@@ -79,7 +79,7 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
           <input
             {...register("email")}
             placeholder="Email..."
-            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm md:text-sm"
           />
           {errors.email && <ErrorMessage error={errors.email.message!} />}
         </div>
@@ -94,7 +94,7 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
             {...register("password")}
             type="password"
             placeholder="Password..."
-            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+            className="flex h-9 w-full rounded-md border border-zinc-500/30 bg-transparent px-3 py-1 shadow-sm md:text-sm"
           />
           {errors.password && <ErrorMessage error={errors.password.message!} />}
         </div>

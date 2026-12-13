@@ -1,10 +1,13 @@
-import { createClient } from "@/supabase/browserClient"
+"use server"
+
+import { createClient } from "@/supabase/serverClient"
 import { CustomerType } from "@/supabase/queries"
 import { JobInfo, JobType } from "../lib/types/types"
 import { JOB_DURATION } from "@/lib/constants/jobs"
+import { revalidatePath } from "next/cache"
 
-export async function submitBooking( jobInfo: JobInfo, existingCustomer: CustomerType | null ) {
-  const supabase = createClient()
+export const submitBooking = async ( jobInfo: JobInfo, existingCustomer: CustomerType | null ) => {
+  const supabase = await createClient()
   let customerId = existingCustomer?.id
   let siteId = jobInfo.selectedSiteId
 
@@ -60,6 +63,8 @@ export async function submitBooking( jobInfo: JobInfo, existingCustomer: Custome
     customer_notes: jobInfo.notes || null,
     customer_preferred_date: startAt.toISOString(),
   })
+
+  revalidatePath("/admin")
 
   if (error) throw error
 }

@@ -1,7 +1,10 @@
 import { ChatWrapper } from "@/components/chat/ChatWrapper"
 import { ProfileWrapper } from "@/components/profile/ProfileWrapper"
+import { connection } from "next/server"
 
 export default async function Customer() {
+  await connection()
+  
   return (
     <div>
       <main className="grid min-h-screen md:grid-cols-2">

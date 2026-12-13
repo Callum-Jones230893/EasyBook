@@ -81,6 +81,9 @@ export const getJobs = async (supabase: ReturnType<typeof createClient>) => {
         contact_name,
         phone
       ),
+      job_site_id (
+        address
+      ),
       job_sites (
         id,
         site_name,

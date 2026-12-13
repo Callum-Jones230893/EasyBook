@@ -33,10 +33,7 @@ export async function UpdateSession(request: NextRequest) {
     },
   )
 
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser()
+  const { data: { user }, error } = await supabase.auth.getUser()
 
   const protectedRoutes: RegExp[] = [
     /^\/customer\/?$/,

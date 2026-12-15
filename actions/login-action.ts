@@ -13,7 +13,9 @@ export const Login = async (userdata: z.infer<typeof loginSchema>) => {
     password: userdata.password,
   })
 
-  if (error) throw error
+  if (error) {
+    return { error: error.message }
+  }
 
   const { data: profile } = await getRole(supabase, data.user.id)
 

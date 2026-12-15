@@ -17,7 +17,9 @@ export const Signup = async (userdata: z.infer<typeof signUpSchema>) => {
     },
   })
 
-  if (error) throw error
+  if (error) {
+    return { error: error.message }
+  }
 
   return { success: true }
 }

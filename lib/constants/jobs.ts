@@ -1,8 +1,8 @@
 import { JobType } from "../types/types"
 
 export const JOB_DURATION: Record<JobType, number> = {
-  quote: 30,
-  maintenance: 120,
-  cleaning: 180,
-  both: 240,
+  Quote: 30,
+  Maintenance: 120,
+  Cleaning: 180,
+  Both: 240,
 }

@@ -32,6 +32,11 @@ export const SignInForm = ({ setSignup }: LoginFormType) => {
       const profile = await Login(values)
       const redirect = profile.role === "admin" ? "/admin" : "/customer"
 
+    if ("error" in profile && profile.error) {
+      setServerError(profile.error)
+      return
+    }
+
       window.location.href = redirect
     } catch (error) {
       if (error instanceof Error) {

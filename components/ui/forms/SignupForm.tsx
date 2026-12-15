@@ -36,7 +36,12 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
     setServerError("")
 
     try {
-      await Signup(values)
+      const signUp = await Signup(values)
+
+      if ("error" in signUp && signUp.error) {
+        setServerError(signUp.error)
+        return
+      }
 
       router.push("/")
       router.refresh()
@@ -70,7 +75,9 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
             placeholder="Name..."
             className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm md:text-sm"
           />
-          {errors.full_name && <ErrorMessage error={errors.full_name.message!} />}
+          {errors.full_name && (
+            <ErrorMessage error={errors.full_name.message!} />
+          )}
         </div>
         <div className="space-y-2">
           <label htmlFor="email" className="text-sm font-medium leading-none">
@@ -105,7 +112,12 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
       </form>
       <div className="flex flex-col items-center space-y-2 my-2">
         <span>or</span>
-        <span onClick={() => setSignup(false)} className="cursor-pointer text-blue-800 hover:text-blue-600">Sign in</span>
+        <span
+          onClick={() => setSignup(false)}
+          className="cursor-pointer text-blue-800 hover:text-blue-600"
+        >
+          Sign in
+        </span>
       </div>
     </div>
   )

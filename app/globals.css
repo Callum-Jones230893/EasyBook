@@ -22,21 +22,20 @@ body {
   max-height: 90vh;
 }
 
-.sx__month-grid-event {
+.sx__month-grid-event,
+.sx__month-grid-blocker {
   height: auto !important;
-  min-height: fit-content !important;
-  padding-top: 2px !important;
-  padding-bottom: 2px !important;
+  min-height: 3.1rem !important;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  margin-bottom: 3px;
   margin-left: 3px;
 }
 
-.sx__date-picker-wrapper {
-  position: relative !important;
-  z-index: 40 !important;
-}
-
+.sx__date-picker-wrapper,
 .sx__view-selection {
-  z-index: 40 !important;
+  position: relative;
+  z-index: 40;
 }
 
 .sx__calendar-wrapper,
@@ -46,19 +45,19 @@ body {
 }
 
 .sx__week-header {
-  position: relative !important;
-  z-index: 20 !important;
+  position: relative;
+  z-index: 20;
 }
 
 .sx__view-selection-items {
-  z-index: 50 !important;
+  z-index: 50;
 }
 
 .sx__date-picker-popup {
   width: 18.5rem !important;
   left: auto !important;
   right: 0 !important;
-  z-index: 50 !important;
+  z-index: 50;
 }
 
 .button {

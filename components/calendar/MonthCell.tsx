@@ -27,7 +27,7 @@ export const MonthCell = ({ calendarEvent }: MonthCellProps) => {
   const jobClass = jobTypeStyles[calendarEvent.calendarId ?? ""] ?? "bg-[#115cb8] text-white"
 
   return (
-    <div className={`flex flex-col w-full rounded px-1.5 py-0.5 text-xs font-medium ${jobClass}`}>
+    <div className={`flex flex-col w-full rounded px-1.5 py-0.5 text-xs font-medium ${jobClass} cursor-pointer`}>
       <span>{calendarEvent.customerName}</span>
       <span>{calendarEvent.jobType}</span>
       <span>{calendarEvent.siteLocation}</span>

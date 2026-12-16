@@ -28,7 +28,7 @@ export const JobCard = ({ job }: JobCardProps) => {
   }
 
   return (
-    <div className="w-full rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.54">
+    <div className="w-full rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.54 cursor-default">
       <div className="flex flex-col flex-wrap items-start justify-between gap-3">
         <p
           className={`

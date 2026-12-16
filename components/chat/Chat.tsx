@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { CustomerType, JobSiteType } from "@/supabase/queries"
 import { ChatInput } from "./ChatInput"
 import { ChatStage } from "./ChatStage"

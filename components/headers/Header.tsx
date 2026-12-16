@@ -11,7 +11,7 @@ export const Header = () => {
           <span className="text-2xl text-zinc-50 md:text-[#1C2F46] sm:text-3xl">
             Book
           </span>
-          <span className="hidden rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] font-semibold tracking-normal text-zinc-500 normal-case md:inline-block">
+          <span className="hidden rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] font-semibold tracking-normal text-zinc-500 normal-case md:inline-block cursor-default">
             Booking Service
           </span>
         </div>

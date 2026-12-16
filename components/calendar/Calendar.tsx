@@ -66,6 +66,9 @@ export const Calendar = ({ scheduled }: CalendarProps) => {
       createViewMonthAgenda(),
     ],
     defaultView: monthView.name,
+    monthGridOptions: {
+      nEventsPerDay: 3,
+    },
     timezone: "Europe/Stockholm",
     plugins: [eventModal],
     calendars: {
@@ -142,7 +145,7 @@ export const Calendar = ({ scheduled }: CalendarProps) => {
   }, [calendar, parsedEvents])
 
   return (
-    <div className="flex w-full justify-center px-5">
+    <div className="flex w-full justify-center px-5 cursor-default">
       <ScheduleXCalendar
         calendarApp={calendar}
         customComponents={{ monthGridEvent: MonthCell }}

@@ -44,9 +44,10 @@ body {
   overflow: visible !important;
 }
 
+.sx__day-header,
 .sx__week-header {
   position: relative;
-  z-index: 20;
+  z-index: 20 !important;
 }
 
 .sx__view-selection-items {

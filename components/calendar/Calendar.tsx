@@ -22,8 +22,10 @@ export const Calendar = ({ scheduled }: CalendarProps) => {
   const [eventModal] = useState(() => createEventModalPlugin())
 
   const getCalendarId = (jobType: string, status: string) => {
-    const isApproved = status === "confirmed" || status === "approved"
-    return `${jobType}_${isApproved ? "approved" : "pending"}`
+    const casedStatus = status.toLowerCase()
+
+    const isApproved = casedStatus === "confirmed" || casedStatus === "approved"
+    return `${jobType.toLowerCase()}_${isApproved ? "approved" : "pending"}`
   }
 
   const parsedEvents = useMemo(

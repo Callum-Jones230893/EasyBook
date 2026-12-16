@@ -1,6 +1,5 @@
 "use client"
 
-import { updateJobStatus } from "@/actions/job-approval-action"
 import { JobsType } from "@/supabase/queries"
 import { Approval } from "../ui/buttons/Approval"
 

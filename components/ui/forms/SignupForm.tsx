@@ -23,11 +23,7 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
   const [serverError, setServerError] = useState("")
   const [isPending, setIsPending] = useState(false)
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<SignupData>({
+  const { register, handleSubmit, formState: { errors } } = useForm<SignupData>({
     resolver: zodResolver(signUpSchema),
   })
 

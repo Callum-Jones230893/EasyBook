@@ -142,7 +142,7 @@ export const Calendar = ({ scheduled }: CalendarProps) => {
   }, [calendar, parsedEvents])
 
   return (
-    <div className="flex w-1/2 md:w-full justify-center px-5">
+    <div className="flex w-full justify-center px-5">
       <ScheduleXCalendar
         calendarApp={calendar}
         customComponents={{ monthGridEvent: MonthCell }}

@@ -6,18 +6,14 @@ import { redirect } from "next/navigation"
 export const ChatWrapper = async () => {
   const supabase = await createClient()
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) {
     redirect("/")
   }
 
   const { data: customer } = await getCustomer(supabase, user.id)
-  const { data: site } = customer
-    ? await getJobSite(supabase, customer.id)
-    : { data: [] }
+  const { data: site } = customer ? await getJobSite(supabase, customer.id) : { data: [] }
 
   return (
     <div className="flex h-160 min-h-0 w-81 flex-col md:w-120 overflow-hidden rounded-2xl border border-[#d9dfe5] bg-white shadow-sm">

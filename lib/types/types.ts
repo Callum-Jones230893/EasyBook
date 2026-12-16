@@ -23,11 +23,19 @@ export type Stage =
   | "confirm"
   | "complete"
 
-  
+export type ReviewSummary = {
+  companyName?: string
+  siteName?: string
+  jobType?: string
+  date: string
+  notes?: string
+}
+
 export type Message = {
   id: string
   from: "chat" | "user"
   text: string
+  summary?: ReviewSummary
 }
 
 export type ScheduledJobs = {

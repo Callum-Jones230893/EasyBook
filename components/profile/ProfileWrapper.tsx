@@ -43,12 +43,12 @@ export const ProfileWrapper = async () => {
             </span>
             <ProfileField text={customer?.email ?? ""} />
           </div>
-          <div className="profile-field py-3.5">
+          {/* <div className="profile-field py-3.5">
             <span className="text-xs font-semibold uppercase tracking-wide text-zinc-400">
               Business phone
             </span>
             <ProfileField text={customer?.phone ?? ""} />
-          </div>
+          </div> */}
           <div className="profile-field py-3.5">
             <span className="text-xs font-semibold uppercase tracking-wide text-zinc-400">
               Primary site location

@@ -70,7 +70,7 @@ export const ChatInput = ({ stage, onSubmitText, onSubmitDate, onProgress }: Cha
         </div>
       )}
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-col md:flex-row items-center gap-2">
         <input
           type="text"
           value={inputText}

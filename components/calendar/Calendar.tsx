@@ -35,6 +35,9 @@ export const Calendar = ({ scheduled }: CalendarProps) => {
         .map((job) => ({
           id: job.id,
           title: job.title,
+          customerName: job.contactName,
+          jobType: job.jobType,
+          siteLocation: job.siteName,
           calendarId: getCalendarId(job.jobType, job.status),
           start: Temporal.Instant.from(job.startIso).toZonedDateTimeISO(
             "Europe/Stockholm",
@@ -44,7 +47,7 @@ export const Calendar = ({ scheduled }: CalendarProps) => {
           ),
           location: `${job.siteName} ${job.address}`,
           description: [
-            `Contact: ${job.contactName} (${job.phone})`,
+            `Contact: ${job.contactName} ${job.phone}`,
             job.notes ? `Notes: ${job.notes}` : null,
           ]
             .filter(Boolean)
@@ -139,7 +142,7 @@ export const Calendar = ({ scheduled }: CalendarProps) => {
   }, [calendar, parsedEvents])
 
   return (
-    <div>
+    <div className="flex w-1/2 md:w-full justify-center px-5">
       <ScheduleXCalendar
         calendarApp={calendar}
         customComponents={{ monthGridEvent: MonthCell }}

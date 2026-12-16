@@ -16,17 +16,60 @@ body {
 }
 
 .sx-react-calendar-wrapper {
-  width: 800px;
-  max-width: 100vw;
+  width: 100%;
+  max-width: 700px;
   height: 1000px;
   max-height: 90vh;
 }
 
+.sx__month-grid-event {
+  height: auto !important;
+  min-height: fit-content !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  margin-left: 3px;
+}
+
+.sx__date-picker-wrapper {
+  position: relative !important;
+  z-index: 40 !important;
+}
+
+.sx__view-selection {
+  z-index: 40 !important;
+}
+
+.sx__calendar-wrapper,
+.sx__calendar-header,
+.sx__date-picker-wrapper {
+  overflow: visible !important;
+}
+
+.sx__week-header {
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+.sx__view-selection-items {
+  z-index: 50 !important;
+}
+
+.sx__date-picker-popup {
+  width: 18.5rem !important;
+  left: auto !important;
+  right: 0 !important;
+  z-index: 50 !important;
+}
+
 .button {
-  @apply flex items-center justify-center px-4 py-2 h-9 rounded border border-[#3689dd] bg-white p-6 shadow-gray-200 shadow-lg w-30 transition-transform duration-150 ease-in-out hover:scale-105 cursor-pointer 
+  @apply flex items-center justify-center px-4 py-2 h-9 rounded border border-[#3689dd] bg-white p-6 shadow-gray-200 shadow-lg w-30 transition-transform duration-150 ease-in-out hover:scale-102 cursor-pointer 
 }
 
 .prompt {
   @apply rounded-full border border-zinc-300 px-3 py-1.5 text-sm transition-colors duration-150 ease-in-out hover:bg-[#1C2F46] hover:text-white
+}
+
+.profile-field-wrapper {
+  @apply flex flex-col md:flex-row md:justify-between md:items-center px-4 py-2.5 text-sm min-h-15
 }
 

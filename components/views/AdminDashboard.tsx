@@ -38,9 +38,9 @@ export const AdminDashboard = async () => {
   }))
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2 place-items-center items-start my-10">
-      <Calendar scheduled={scheduled} />
-      <JobDisplayWrapper jobs={jobs ?? []} />
+    <div className="grid min-h-screen md:grid-cols-[1.3fr_1fr] place-items-center items-start my-10 gap-10">
+        <Calendar scheduled={scheduled} />
+        <JobDisplayWrapper jobs={jobs ?? []} />
     </div>
   )
 }

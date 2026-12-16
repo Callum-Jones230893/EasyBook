@@ -58,7 +58,7 @@ export const SignupForm = ({ setSignup }: SignupFormType) => {
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.5">
+    <div className="w-full max-w-65 rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.5">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col justify-evenly  mt-6 space-y-4 min-h-66"

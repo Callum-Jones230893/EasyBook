@@ -50,7 +50,7 @@ export const SignInForm = ({ setSignup }: LoginFormType) => {
   }
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.5">
+    <div className="w-full max-w-65 rounded-xl border border-gray-200 bg-white p-6 shadow-gray-200 shadow-lg md:p-8 min-h-107.5">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col justify-between mt-6 space-y-4 min-h-66"
@@ -72,7 +72,7 @@ export const SignInForm = ({ setSignup }: LoginFormType) => {
               htmlFor="password"
               className="text-sm font-medium leading-none"
             >
-              Enter a password
+              Enter your password
             </label>
             <input
               className="flex h-9 w-full rounded-md border border-zinc-500/30 px-3 py-1 shadow-sm md:text-sm"
